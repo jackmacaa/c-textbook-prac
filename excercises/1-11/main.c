@@ -1,28 +1,35 @@
 #include <stdio.h>
 
+#define IN 1  /* inside a word */
+#define OUT 0 /* outside a word */
+/* count lines, words, and characters in input */
+
+/* FROM BOOK: How would you test the word count program? What kinds of input are most
+likely to uncover bugs if there are any? */
+
 int main()
 {
+    int c, nl, nw, nc, state;
 
-    int c;
+    state = OUT;
+    nl = nw = nc = 0;
+
     while ((c = getchar()) != EOF)
     {
-        if (c == '\t')
+        ++nc;
+
+        if (c == '\n')
+            ++nl;
+        if (c == ' ' || c == '\n' || c == '\t')
+            state = OUT;
+        else if (state == OUT)
         {
-            printf("%s", "\\t");
-        }
-        else if (c == '\n')
-        {
-            printf("%s", "\\n");
-        }
-        else if (c == '\\')
-        {
-            printf("%s", "\\\\");
-        }
-        else
-        {
-            printf("%c", c);
+            state = IN;
+            ++nw;
         }
     }
+
+    printf("newlines: %d \nwords: %d \ncharacters: %d\n", nl, nw, nc);
 
     return 0;
 }

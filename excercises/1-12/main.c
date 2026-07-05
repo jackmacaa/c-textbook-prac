@@ -1,22 +1,23 @@
 #include <stdio.h>
 
+#define IN 1  /* inside a word */
+#define OUT 0 /* outside a word */
+
+/* FROM BOOK: Write a program that prints its input one word per line. */
+
 int main()
 {
+    int c, state;
 
-    int c;
+    state = OUT;
+
     while ((c = getchar()) != EOF)
     {
-        if (c == '\t')
+
+        if (c == ' ' || c == '\n' || c == '\t')
         {
-            printf("%s", "\\t");
-        }
-        else if (c == '\n')
-        {
-            printf("%s", "\\n");
-        }
-        else if (c == '\\')
-        {
-            printf("%s", "\\\\");
+            state = OUT;
+            printf("\n");
         }
         else
         {
